@@ -1,0 +1,15 @@
+# Environment secrets
+.env
+*.env.local
+
+# Build / Dependencies / Artifacts
+backend/target/
+frontend/node_modules/
+frontend/dist/
+ai-service/venv/
+ai-service/__pycache__/
+**/__pycache__/
+*.pyc
+ai-service/.pytest_cache/
+ai-service/models/*.joblib
+!ai-service/models/stationery/smartbiz_models.joblib

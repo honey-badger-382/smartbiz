@@ -1,0 +1,400 @@
+{
+  "info": {
+    "_postman_id": "a6f7f1a4-7a74-4f6a-8f5b-smartbiz-phase5",
+    "name": "SmartBiz Phase 5 - Product Management",
+    "description": "End-to-end Postman test suite for SmartBiz Phase 5 Product Management APIs (Bakery & Stationery separation, CRUD, validation, deactivation, and owner isolation).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "owner1Email", "value": "" },
+    { "key": "owner2Email", "value": "" },
+    { "key": "owner1Token", "value": "" },
+    { "key": "owner2Token", "value": "" },
+    { "key": "bakeryId", "value": "" },
+    { "key": "stationeryId", "value": "" },
+    { "key": "bakeryProductId", "value": "" },
+    { "key": "stationeryProductId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Setup - Register Owner 1",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const ts = Date.now();",
+              "pm.collectionVariables.set('owner1Email', `owner1_${ts}@smartbiz.com`);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Owner 1 registered (201)', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.test('JWT token returned', () => pm.expect(json.token).to.be.a('string').and.not.empty);",
+              "pm.collectionVariables.set('owner1Token', json.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Amina Khan\",\n  \"email\": \"{{owner1Email}}\",\n  \"password\": \"secret123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "2. Setup - Register Owner 2",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const ts = Date.now();",
+              "pm.collectionVariables.set('owner2Email', `owner2_${ts}@smartbiz.com`);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Owner 2 registered (201)', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('owner2Token', pm.response.json().token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Bilal Ahmed\",\n  \"email\": \"{{owner2Email}}\",\n  \"password\": \"secret123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "3. Setup - Create Bakery Business (Owner 1)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Bakery business created (201)', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.expect(json.businessType).to.eql('BAKERY');",
+              "pm.collectionVariables.set('bakeryId', json.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{owner1Token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Golden Crust Bakery\",\n  \"businessType\": \"BAKERY\",\n  \"description\": \"Fresh artisan breads and pastries\",\n  \"address\": \"10 Baker St\",\n  \"phone\": \"555-0101\"\n}"
+        },
+        "url": "{{baseUrl}}/api/businesses"
+      }
+    },
+    {
+      "name": "4. Setup - Create Stationery Business (Owner 1)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Stationery business created (201)', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.expect(json.businessType).to.eql('STATIONERY');",
+              "pm.collectionVariables.set('stationeryId', json.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{owner1Token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"PaperHub Stationery\",\n  \"businessType\": \"STATIONERY\",\n  \"description\": \"Notebooks, pens, and office supplies\",\n  \"address\": \"22 Ink Ave\",\n  \"phone\": \"555-0202\"\n}"
+        },
+        "url": "{{baseUrl}}/api/businesses"
+      }
+    },
+    {
+      "name": "5. Add Bakery Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Bakery product created (201)', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.test('Stores Bakery fields & margin', () => {",
+              "  pm.expect(json.businessType).to.eql('BAKERY');",
+              "  pm.expect(json.shelfLifeDays).to.eql(3);",
+              "  pm.expect(json.perishable).to.eql(true);",
+              "  pm.expect(json.batchSize).to.eql(16);",
+              "  pm.expect(json.profitMargin).to.eql(5.10);",
+              "  pm.expect(json.active).to.eql(true);",
+              "});",
+              "pm.collectionVariables.set('bakeryProductId', json.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{owner1Token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Artisan Sourdough Loaf\",\n  \"category\": \"Breads\",\n  \"sellingPrice\": 7.50,\n  \"costPrice\": 2.40,\n  \"unit\": \"loaf\",\n  \"description\": \"Slow fermented sourdough loaf\",\n  \"shelfLifeDays\": 3,\n  \"perishable\": true,\n  \"allergens\": \"Wheat, Gluten\",\n  \"batchSize\": 16\n}"
+        },
+        "url": "{{baseUrl}}/api/businesses/{{bakeryId}}/products"
+      }
+    },
+    {
+      "name": "6. Add Stationery Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Stationery product created (201)', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.test('Stores Stationery fields & normalizes SKU', () => {",
+              "  pm.expect(json.businessType).to.eql('STATIONERY');",
+              "  pm.expect(json.sku).to.eql('NB-A4-200');",
+              "  pm.expect(json.brand).to.eql('Classmate');",
+              "  pm.expect(json.packSize).to.eql(1);",
+              "  pm.expect(json.variant).to.eql('Ruled Black');",
+              "});",
+              "pm.collectionVariables.set('stationeryProductId', json.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{owner1Token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"A4 Hardcover Notebook\",\n  \"category\": \"Notebooks\",\n  \"sellingPrice\": 6.00,\n  \"costPrice\": 2.80,\n  \"unit\": \"piece\",\n  \"description\": \"200 ruled pages\",\n  \"sku\": \"nb-a4-200\",\n  \"brand\": \"Classmate\",\n  \"packSize\": 1,\n  \"variant\": \"Ruled Black\"\n}"
+        },
+        "url": "{{baseUrl}}/api/businesses/{{stationeryId}}/products"
+      }
+    },
+    {
+      "name": "7. Reject Cross-Type Product Fields (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Rejects Stationery SKU on Bakery (400)', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{owner1Token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Butter Croissant\",\n  \"category\": \"Pastries\",\n  \"sellingPrice\": 3.50,\n  \"costPrice\": 1.20,\n  \"unit\": \"piece\",\n  \"sku\": \"INVALID-ON-BAKERY\"\n}"
+        },
+        "url": "{{baseUrl}}/api/businesses/{{bakeryId}}/products"
+      }
+    },
+    {
+      "name": "8. List Bakery Products (Separated)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Lists Bakery products (200)', () => pm.response.to.have.status(200));",
+              "const items = pm.response.json();",
+              "pm.test('Contains only Bakery products', () => {",
+              "  pm.expect(items.length).to.eql(1);",
+              "  pm.expect(items[0].businessType).to.eql('BAKERY');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{owner1Token}}" }],
+        "url": "{{baseUrl}}/api/businesses/{{bakeryId}}/products"
+      }
+    },
+    {
+      "name": "9. List Stationery Products (Separated)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Lists Stationery products (200)', () => pm.response.to.have.status(200));",
+              "const items = pm.response.json();",
+              "pm.test('Contains only Stationery products', () => {",
+              "  pm.expect(items.length).to.eql(1);",
+              "  pm.expect(items[0].businessType).to.eql('STATIONERY');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{owner1Token}}" }],
+        "url": "{{baseUrl}}/api/businesses/{{stationeryId}}/products"
+      }
+    },
+    {
+      "name": "10. Update Bakery Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Product updated (200)', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.expect(json.name).to.eql('Artisan Sourdough Grande');",
+              "pm.expect(json.sellingPrice).to.eql(8.50);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{owner1Token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Artisan Sourdough Grande\",\n  \"category\": \"Breads\",\n  \"sellingPrice\": 8.50,\n  \"costPrice\": 2.50,\n  \"unit\": \"loaf\",\n  \"description\": \"Extra large sourdough\",\n  \"shelfLifeDays\": 4,\n  \"perishable\": true,\n  \"allergens\": \"Wheat\",\n  \"batchSize\": 10\n}"
+        },
+        "url": "{{baseUrl}}/api/businesses/{{bakeryId}}/products/{{bakeryProductId}}"
+      }
+    },
+    {
+      "name": "11. Deactivate Bakery Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Product deactivated (200)', () => pm.response.to.have.status(200));",
+              "pm.expect(pm.response.json().active).to.eql(false);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{owner1Token}}" }],
+        "url": "{{baseUrl}}/api/businesses/{{bakeryId}}/products/{{bakeryProductId}}/deactivate"
+      }
+    },
+    {
+      "name": "12. Reactivate Bakery Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Product reactivated (200)', () => pm.response.to.have.status(200));",
+              "pm.expect(pm.response.json().active).to.eql(true);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{owner1Token}}" }],
+        "url": "{{baseUrl}}/api/businesses/{{bakeryId}}/products/{{bakeryProductId}}/activate"
+      }
+    },
+    {
+      "name": "13. Cross-Owner Access Denied (403)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Owner 2 blocked from Owner 1 products (403)', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{owner2Token}}" }],
+        "url": "{{baseUrl}}/api/businesses/{{bakeryId}}/products"
+      }
+    },
+    {
+      "name": "14. Unauthenticated Request Rejected (401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Missing JWT rejected (401)', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/businesses/{{bakeryId}}/products"
+      }
+    }
+  ]
+}

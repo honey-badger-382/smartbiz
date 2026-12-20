@@ -1,0 +1,237 @@
+{
+  "model_version": "1.1.0",
+  "trained_at_utc": "2026-12-09T04:05:32Z",
+  "training_data_end_date": "2026-03-31",
+  "selected_models": {
+    "demand": "AnchoredHuber",
+    "performance": "RandomForestClassifier",
+    "market_buying_price": "AnchoredGradientBoosting",
+    "market_selling_price": "AnchoredGradientBoosting",
+    "operating_expenses": "Ridge_Expense_Trend"
+  },
+  "evaluation_report": [
+    {
+      "Task": "Monthly_Demand_Forecast",
+      "Model": "Baseline_Naive (lag1_qty)",
+      "Role": "Baseline",
+      "Train_Rows": 21,
+      "Val_Rows": 21,
+      "Val_Month": "2026-03",
+      "MAE": 14.2857,
+      "RMSE": 21.2849,
+      "Selected": false
+    },
+    {
+      "Task": "Monthly_Demand_Forecast",
+      "Model": "Baseline_RollingMean (rolling_mean_qty)",
+      "Role": "Baseline",
+      "Train_Rows": 21,
+      "Val_Rows": 21,
+      "Val_Month": "2026-03",
+      "MAE": 10.9286,
+      "RMSE": 17.5943,
+      "Selected": false
+    },
+    {
+      "Task": "Monthly_Demand_Forecast",
+      "Model": "AnchoredRidge",
+      "Role": "ML Candidate",
+      "Train_Rows": 21,
+      "Val_Rows": 21,
+      "Val_Month": "2026-03",
+      "MAE": 12.3029,
+      "RMSE": 19.0503,
+      "Selected": false
+    },
+    {
+      "Task": "Monthly_Demand_Forecast",
+      "Model": "AnchoredHuber",
+      "Role": "ML Candidate",
+      "Train_Rows": 21,
+      "Val_Rows": 21,
+      "Val_Month": "2026-03",
+      "MAE": 11.9343,
+      "RMSE": 18.6253,
+      "Selected": true
+    },
+    {
+      "Task": "Monthly_Demand_Forecast",
+      "Model": "Ridge",
+      "Role": "ML Candidate",
+      "Train_Rows": 21,
+      "Val_Rows": 21,
+      "Val_Month": "2026-03",
+      "MAE": 15.5401,
+      "RMSE": 24.1228,
+      "Selected": false
+    },
+    {
+      "Task": "Monthly_Demand_Forecast",
+      "Model": "RandomForestRegressor",
+      "Role": "ML Candidate",
+      "Train_Rows": 21,
+      "Val_Rows": 21,
+      "Val_Month": "2026-03",
+      "MAE": 15.3956,
+      "RMSE": 24.739,
+      "Selected": false
+    },
+    {
+      "Task": "Monthly_Demand_Forecast",
+      "Model": "GradientBoostingRegressor",
+      "Role": "ML Candidate",
+      "Train_Rows": 21,
+      "Val_Rows": 21,
+      "Val_Month": "2026-03",
+      "MAE": 15.8984,
+      "RMSE": 26.1375,
+      "Selected": false
+    },
+    {
+      "Task": "Product_Performance_Tier",
+      "Model": "RandomForestClassifier",
+      "Role": "Classifier",
+      "Train_Rows": 22,
+      "Val_Rows": 22,
+      "Val_Month": "Fit-check",
+      "MAE": 0.0,
+      "RMSE": NaN,
+      "Selected": true
+    },
+    {
+      "Task": "Market_Buying_Price_Forecast",
+      "Model": "Baseline_Naive (lag1_mbuy)",
+      "Role": "Baseline",
+      "Train_Rows": 105,
+      "Val_Rows": 105,
+      "Val_Month": "2026-03",
+      "MAE": 0.5238,
+      "RMSE": 1.3274,
+      "Selected": false
+    },
+    {
+      "Task": "Market_Buying_Price_Forecast",
+      "Model": "Baseline_RollingMean (rolling_mbuy)",
+      "Role": "Baseline",
+      "Train_Rows": 105,
+      "Val_Rows": 105,
+      "Val_Month": "2026-03",
+      "MAE": 0.881,
+      "RMSE": 2.1409,
+      "Selected": false
+    },
+    {
+      "Task": "Market_Buying_Price_Forecast",
+      "Model": "AnchoredRidge",
+      "Role": "ML Candidate",
+      "Train_Rows": 105,
+      "Val_Rows": 105,
+      "Val_Month": "2026-03",
+      "MAE": 0.9575,
+      "RMSE": 1.2307,
+      "Selected": false
+    },
+    {
+      "Task": "Market_Buying_Price_Forecast",
+      "Model": "AnchoredGradientBoosting",
+      "Role": "ML Candidate",
+      "Train_Rows": 105,
+      "Val_Rows": 105,
+      "Val_Month": "2026-03",
+      "MAE": 0.3025,
+      "RMSE": 0.5048,
+      "Selected": true
+    },
+    {
+      "Task": "Market_Buying_Price_Forecast",
+      "Model": "Ridge",
+      "Role": "ML Candidate",
+      "Train_Rows": 105,
+      "Val_Rows": 105,
+      "Val_Month": "2026-03",
+      "MAE": 2.2185,
+      "RMSE": 3.1608,
+      "Selected": false
+    },
+    {
+      "Task": "Market_Buying_Price_Forecast",
+      "Model": "GradientBoostingRegressor",
+      "Role": "ML Candidate",
+      "Train_Rows": 105,
+      "Val_Rows": 105,
+      "Val_Month": "2026-03",
+      "MAE": 0.9007,
+      "RMSE": 1.4567,
+      "Selected": false
+    },
+    {
+      "Task": "Market_Selling_Price_Forecast",
+      "Model": "Baseline_Naive (lag1_msell)",
+      "Role": "Baseline",
+      "Train_Rows": 105,
+      "Val_Rows": 105,
+      "Val_Month": "2026-03",
+      "MAE": 0.6667,
+      "RMSE": 1.6903,
+      "Selected": false
+    },
+    {
+      "Task": "Market_Selling_Price_Forecast",
+      "Model": "Baseline_RollingMean (rolling_msell)",
+      "Role": "Baseline",
+      "Train_Rows": 105,
+      "Val_Rows": 105,
+      "Val_Month": "2026-03",
+      "MAE": 1.0238,
+      "RMSE": 2.5237,
+      "Selected": false
+    },
+    {
+      "Task": "Market_Selling_Price_Forecast",
+      "Model": "AnchoredRidge",
+      "Role": "ML Candidate",
+      "Train_Rows": 105,
+      "Val_Rows": 105,
+      "Val_Month": "2026-03",
+      "MAE": 1.1023,
+      "RMSE": 1.5441,
+      "Selected": false
+    },
+    {
+      "Task": "Market_Selling_Price_Forecast",
+      "Model": "AnchoredGradientBoosting",
+      "Role": "ML Candidate",
+      "Train_Rows": 105,
+      "Val_Rows": 105,
+      "Val_Month": "2026-03",
+      "MAE": 0.3374,
+      "RMSE": 0.6873,
+      "Selected": true
+    },
+    {
+      "Task": "Market_Selling_Price_Forecast",
+      "Model": "Ridge",
+      "Role": "ML Candidate",
+      "Train_Rows": 105,
+      "Val_Rows": 105,
+      "Val_Month": "2026-03",
+      "MAE": 1.9542,
+      "RMSE": 2.7389,
+      "Selected": false
+    },
+    {
+      "Task": "Market_Selling_Price_Forecast",
+      "Model": "GradientBoostingRegressor",
+      "Role": "ML Candidate",
+      "Train_Rows": 105,
+      "Val_Rows": 105,
+      "Val_Month": "2026-03",
+      "MAE": 1.1319,
+      "RMSE": 1.9229,
+      "Selected": false
+    }
+  ],
+  "data_warnings": [
+    "stationery_sales.csv: aggregated 1 same-day multi-entry row(s) per (Date, Product_ID)."
+  ]
+}

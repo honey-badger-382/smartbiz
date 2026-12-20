@@ -1,0 +1,79 @@
+databases:
+  - name: smartbiz-db
+    databaseName: smartbiz_db
+    user: smartbiz_user
+    plan: free
+
+services:
+  - type: web
+    name: smartbiz-ai
+    runtime: docker
+    plan: free
+    rootDir: ai-service
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: smartbiz-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: smartbiz-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: smartbiz-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: smartbiz-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: smartbiz-db
+          property: password
+      - key: DB_SCHEMA
+        value: public
+
+  - type: web
+    name: smartbiz-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: smartbiz-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: smartbiz-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: smartbiz-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: smartbiz-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: smartbiz-db
+          property: password
+      - key: DB_SCHEMA
+        value: public
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION_MS
+        value: "86400000"
+      - key: AI_SERVICE_URL
+        fromService:
+          type: web
+          name: smartbiz-ai
+          property: url
+      - key: CORS_ALLOWED_ORIGINS
+        value: "http://localhost:5173,https://*.vercel.app"
