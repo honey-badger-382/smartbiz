@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://smartbiz-backend.onrender.com/api/:path*"
+      "destination": "https://smartbiz-backend-ui7o.onrender.com/api/:path*"
     },
     {
       "source": "/ai/:path*",
-      "destination": "https://smartbiz-ai.onrender.com/:path*"
+      "destination": "https://smartbiz-ai-lrju.onrender.com/:path*"
     },
     {
       "source": "/(.*)",
